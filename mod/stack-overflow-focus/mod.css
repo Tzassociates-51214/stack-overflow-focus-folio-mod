@@ -1,0 +1,132 @@
+/* Stack Overflow Focus — Stack Overflow in your wallpaper's colors.
+   By Zilly Shah (TZ Associates) · MIT
+   Design rules (learned from Folio review feedback):
+   - Only Folio's wallpaper-derived --mod-* variables, no fixed colors.
+   - Text is always paired with a background it stays readable on:
+     --mod-bg/--mod-surface/--mod-surface-2 with --mod-text,
+     --mod-accent only with --mod-on-accent.
+   - Nothing is hidden: no display/visibility/opacity tricks.
+   - Clear, flat surfaces instead of heavy boxes and bubbles. */
+
+:root, html, body {
+  background: var(--mod-bg) !important;
+  color: var(--mod-text) !important;
+}
+
+/* Page frame */
+header, .s-topbar, nav, footer, #footer, #content, #mainbar, #sidebar,
+#left-sidebar, aside, main, section, article {
+  background-color: var(--mod-bg) !important;
+  color: var(--mod-text) !important;
+  border-color: var(--mod-line) !important;
+}
+header, .s-topbar { border-bottom: 1px solid var(--mod-line) !important; }
+footer, #footer { border-top: 1px solid var(--mod-line) !important; }
+
+/* Text stays readable everywhere */
+h1, h2, h3, h4, h5, h6, p, span, li, td, th, label, strong, em, time {
+  color: inherit !important;
+}
+small, .s-post-summary--stats-item, .user-info, .relativetime {
+  color: var(--mod-muted) !important;
+}
+a { color: var(--mod-accent) !important; }
+a:hover { color: var(--mod-accent) !important; text-decoration: underline !important; }
+
+/* Question list + Q&A: flat rows separated by a hairline, no boxes */
+.s-post-summary, .question, .answer, .comment, .s-card {
+  background-color: transparent !important;
+  color: var(--mod-text) !important;
+  border-color: var(--mod-line) !important;
+  box-shadow: none !important;
+}
+.s-post-summary { border-bottom: 1px solid var(--mod-line) !important; }
+
+/* Accepted answer: accent edge only, text untouched and readable */
+.accepted-answer, .answer.accepted-answer {
+  border-left: 3px solid var(--mod-accent) !important;
+}
+
+/* Reading comfort for question/answer bodies */
+.s-prose, .post-text, .comment-copy {
+  color: var(--mod-text) !important;
+  line-height: 1.75 !important;
+}
+
+/* Code: one soft surface, full-contrast text */
+pre, code, kbd, .s-code-block {
+  background-color: var(--mod-surface-2) !important;
+  color: var(--mod-text) !important;
+  border-color: var(--mod-line) !important;
+  border-radius: 8px !important;
+}
+pre { padding: 14px 16px !important; }
+pre code { background-color: transparent !important; padding: 0 !important; }
+
+/* Tags and badges */
+.s-tag, .post-tag, .badge, .s-badge {
+  background-color: var(--mod-surface-2) !important;
+  color: var(--mod-text) !important;
+  border-color: var(--mod-line) !important;
+  border-radius: 999px !important;
+}
+
+/* Buttons: clear by default, accent only for the primary action */
+button, [role="button"], .s-btn {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--mod-text) !important;
+  border-color: var(--mod-line) !important;
+  box-shadow: none !important;
+}
+button:hover, [role="button"]:hover, .s-btn:hover {
+  color: var(--mod-accent) !important;
+}
+.s-btn__primary, button[type="submit"], input[type="submit"] {
+  background-color: var(--mod-accent) !important;
+  color: var(--mod-on-accent) !important;
+  border-color: transparent !important;
+  border-radius: 999px !important;
+}
+.s-btn__primary span, button[type="submit"] span {
+  color: var(--mod-on-accent) !important;
+}
+
+/* Vote arrows: clear, accent on hover, count always readable */
+.js-vote-up-btn, .js-vote-down-btn, .js-vote-count {
+  background-color: transparent !important;
+  color: var(--mod-text) !important;
+}
+.js-vote-up-btn:hover, .js-vote-down-btn:hover {
+  color: var(--mod-accent) !important;
+}
+
+/* Forms and search */
+input, textarea, select, .s-input, .s-textarea, .s-select, [contenteditable="true"] {
+  background-color: var(--mod-surface) !important;
+  color: var(--mod-text) !important;
+  border-color: var(--mod-line) !important;
+  border-radius: 10px !important;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--mod-muted) !important;
+  opacity: 1 !important;
+}
+
+/* Pagination + menus + dialogs */
+.s-pagination--item, [role="menu"], [role="dialog"], .s-popover {
+  background-color: var(--mod-surface) !important;
+  color: var(--mod-text) !important;
+  border-color: var(--mod-line) !important;
+}
+.s-pagination--item.is-selected {
+  background-color: var(--mod-accent) !important;
+  color: var(--mod-on-accent) !important;
+}
+
+/* Tables and dividers */
+table, tr, td, th, hr { border-color: var(--mod-line) !important; }
+tr:hover { background-color: var(--mod-surface) !important; }
+
+/* Images keep their shape, slightly rounded */
+.s-prose img, .post-text img { border-radius: 10px !important; }
